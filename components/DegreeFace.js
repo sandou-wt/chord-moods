@@ -1,4 +1,8 @@
-import { faceSrc, tagLabel } from "@/lib/chords";
+"use client";
+
+import { useId } from "react";
+import { tagLabel } from "@/lib/chords";
+import { FACE_INNER, FACE_VIEWBOX } from "@/lib/face-svg";
 
 /** Small quality accessory, drawn in the face's own stroke style so it stays crisp at 8–12px. */
 export function QualityBadge({ kind, className = "" }) {
@@ -53,12 +57,41 @@ export function QualityBadge({ kind, className = "" }) {
   );
 }
 
-/** Crisp degree-face SVG, with an optional quality badge at the top-right. */
+/** Prefix gradient/clip IDs so the same face can appear many times on one page. */
+function uniquifyIds(markup, uid) {
+  return markup
+    .replace(/id="([^"]+)"/g, `id="${uid}$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${uid}$1)`);
+}
+
+/**
+ * Inlined degree-face SVG (not an <img>), so switching chords swaps the
+ * drawing immediately — no leftover bitmap while a new file decodes.
+ */
 export default function DegreeFace({ tag, quality, mod, size = 20, className = "" }) {
+  const uid = useId().replace(/:/g, "");
   const badge = mod || null;
+  const name = FACE_INNER[tag] ? tag : "home";
+  const html = uniquifyIds(FACE_INNER[name], uid);
+  const badgeKey = badge?.badge || "";
   return (
-    <span className={`deg-face-wrap ${className}`.trim()} style={{ width: size, height: size }}>
-      <img className="deg-face" src={faceSrc(tag)} width={size} height={size} alt="" draggable={false} aria-hidden="true" />
+    <span
+      className={`deg-face-wrap ${className}`.trim()}
+      style={{ width: size, height: size }}
+      data-face={name}
+      data-badge={badgeKey}
+    >
+      <svg
+        key={`${name}-${badgeKey}`}
+        className="deg-face"
+        viewBox={FACE_VIEWBOX[name] || "0 0 64 64"}
+        width={size}
+        height={size}
+        fill="none"
+        aria-hidden="true"
+        focusable="false"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
       {badge ? <QualityBadge kind={badge.badge} /> : null}
     </span>
   );

@@ -150,7 +150,7 @@ for (const lang of ["en", "zh"]) {
     const url = lang === "zh" ? `${base}/zh/${p.slug}/` : `${base}/${p.slug}/`;
     const { page, errors, status } = await openPage(url);
     const count = await page.$$eval(".card", (els) => els.length);
-    const faces = await page.$$eval("img.deg-face", (els) => els.length);
+    const faces = await page.$$eval(".deg-face", (els) => els.length);
     const h1 = await page.$eval("h1", (el) => el.textContent.replace(/\s+/g, " ").trim());
     log(
       status === 200 && count === p.count && errors.length === 0,
@@ -176,7 +176,7 @@ for (const lang of ["en", "zh"]) {
   const tabs = await page.$$eval(".mood-tab", (els) => els.length);
   const chips = await page.$$eval(".style-chip", (els) => els.length);
   const preview = await page.$$eval(".card", (els) => els.length);
-  const faces = await page.$$eval("img.deg-face", (els) => els.length);
+  const faces = await page.$$eval(".deg-face", (els) => els.length);
   log(status === 200 && errors.length === 0, `home status=${status} tabs=${tabs} chips=${chips} preview=${preview} faces=${faces} errors=${errors.length}${errors.length ? " " + errors.join(" | ") : ""}`);
   log(tabs === 8, `home mood tabs All+7=${tabs}`);
   log(chips === 13, `home style chips=${chips}`);
@@ -212,7 +212,7 @@ for (const lang of ["en", "zh"]) {
 {
   const { page, errors } = await openPage(base + "/sad-chord-progressions/");
   const start = await page.$$eval(".card", (els) => els.length);
-  const faces = await page.$$eval("img.deg-face", (els) => els.length);
+  const faces = await page.$$eval(".deg-face", (els) => els.length);
   log(start === 24 && errors.length === 0 && faces > 0, `sad start cards=${start} faces=${faces} errors=${errors.length}${errors.length ? " " + errors.join(" | ") : ""}`);
 
   // open first chord so fret-tag face is visible
@@ -266,7 +266,7 @@ for (const lang of ["en", "zh"]) {
     hasTouch: true,
     deviceScaleFactor: 2,
   });
-  const faces = await page.$$eval("img.deg-face", (els) => els.length);
+  const faces = await page.$$eval(".deg-face", (els) => els.length);
   const count = await page.$$eval(".card", (els) => els.length);
   log(status === 200 && errors.length === 0 && count === 24, `zh sad mobile status=${status} cards=${count} faces=${faces} errors=${errors.length}${errors.length ? " " + errors.join(" | ") : ""}`);
   // scroll a bit to show chips/faces
