@@ -78,6 +78,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
 
   const sel = open != null ? chords[open] : null;
   const name = lang === "zh" ? p.zh : p.en;
+  const sub = p.sub ? (lang === "zh" ? p.sub.zh : p.sub.en) : "";
 
   return (
     <article className={`card ${state}`} style={{ "--mood": mood.color, "--deep": mood.deep }}>
@@ -87,6 +88,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
         </span>
         <div className="card-title">
           <h3>{name}</h3>
+          {sub ? <p className="card-sub">{sub}</p> : null}
           <p className="numerals">{chords.map((c) => c.num).join(" · ")}</p>
         </div>
         <button type="button" className="play" onClick={play} aria-label={state === "idle" ? t.play : t.stop}>
@@ -128,7 +130,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
                 ♪
               </span>
             )}
-            <span className="chip-name">{pretty(c.name)}</span>
+            <span className={`chip-name ${pretty(c.name).length > 5 ? "long" : ""}`}>{pretty(c.name)}</span>
             <span className="chip-tag">{lang === "zh" ? TAG_ZH[c.feel.tag] : c.feel.tag}</span>
           </button>
         ))}
