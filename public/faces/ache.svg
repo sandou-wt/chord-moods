@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <circle cx="30" cy="34" r="24" fill="#B9CC9A" stroke="#3b2f4f" stroke-width="3"/>
+  <path d="M16 24 C21 17 32 16 40 21" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".6"/>
+  <ellipse cx="17" cy="38" rx="6.2" ry="3.6" fill="#FF8FB1" opacity=".7"/>
+  <ellipse cx="43" cy="38" rx="6.2" ry="3.6" fill="#FF8FB1" opacity=".7"/>
+  <!-- sad/wincing eyes: outer corners down -->
+  <path d="M16 30 Q23 35.5 29 31" stroke="#3b2f4f" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M33 31 Q39 35.5 46 30" stroke="#3b2f4f" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- forced small UP smile — conflict with the eyes -->
+  <path d="M24 43 Q30 48 36 43" stroke="#3b2f4f" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- huge held tear on the left, still hanging -->
+  <path d="M10 28 Q3 40 11 46 Q18 40 10 28Z" fill="#5AA9F0" stroke="#3b2f4f" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M8.6 34 Q10.4 36 10.8 39" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+</svg>

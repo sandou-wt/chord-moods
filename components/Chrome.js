@@ -1,5 +1,5 @@
 import Mascot from "./Mascot";
-import { MOODS } from "@/lib/moods";
+import { MOODS, STYLES } from "@/lib/catalog";
 import { BRAND, homePath, moodPath } from "@/lib/site";
 import { T } from "@/lib/i18n";
 
@@ -34,12 +34,22 @@ export function Header({ lang, slug }) {
 
 export function Footer({ lang }) {
   const t = T[lang];
+  const moodName = (m) => (lang === "zh" ? m.zh.name : m.en.name);
+  const styleName = (m) => (lang === "zh" ? m.zh.short : m.en.short);
   return (
     <footer className="site-footer">
-      <nav className="foot-moods">
+      <nav className="foot-moods" aria-label={t.pickMood}>
         {MOODS.map((m) => (
           <a key={m.id} href={moodPath(lang, m.slug)}>
-            {m.emoji} {lang === "zh" ? m.zh.h1 : m.en.h1}
+            {m.emoji} {moodName(m)}
+          </a>
+        ))}
+      </nav>
+      <nav className="foot-moods" aria-label={t.stylesLabel}>
+        <span className="foot-lab">{t.stylesLabel}</span>
+        {STYLES.map((m) => (
+          <a key={m.id} href={moodPath(lang, m.slug)}>
+            {m.emoji} {styleName(m)}
           </a>
         ))}
       </nav>
@@ -59,10 +69,10 @@ export function Footer({ lang }) {
   );
 }
 
-export function MoodTiles({ lang, current }) {
+export function MoodTiles({ lang, current, items = MOODS, variant = "moods" }) {
   return (
-    <div className="tiles">
-      {MOODS.map((m, i) => (
+    <div className={`tiles ${variant}`}>
+      {items.map((m, i) => (
         <a
           key={m.id}
           href={moodPath(lang, m.slug)}
@@ -73,9 +83,13 @@ export function MoodTiles({ lang, current }) {
             {m.emoji}
           </span>
           <span className="tile-name">{lang === "zh" ? m.zh.name : m.en.name}</span>
-          <span className="tile-count">{m.list.length}</span>
+          <span className="tile-count">{m.count}</span>
         </a>
       ))}
     </div>
   );
+}
+
+export function StyleTiles({ lang, current }) {
+  return <MoodTiles lang={lang} current={current} items={STYLES} variant="styles" />;
 }

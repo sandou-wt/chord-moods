@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="daFace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="48%" stop-color="#E4B7C8"/>
+      <stop offset="100%" stop-color="#B9A7F0"/>
+    </linearGradient>
+  </defs>
+  <!-- huge setting sun, lower half hidden by horizon -->
+  <circle cx="32" cy="54" r="18" fill="#FFD166" stroke="#3b2f4f" stroke-width="2.8"/>
+  <path d="M0 54 H64" stroke="#3b2f4f" stroke-width="3.2" stroke-linecap="round"/>
+  <rect x="0" y="55.5" width="64" height="10" fill="#6B5A8A"/>
+  <!-- face above the sun -->
+  <circle cx="32" cy="28" r="20.5" fill="url(#daFace)" stroke="#3b2f4f" stroke-width="3"/>
+  <path d="M20 20 C24 15 33 14 40 18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="21" cy="33" rx="5.2" ry="3.1" fill="#FF8FB1" opacity=".7"/>
+  <ellipse cx="43" cy="33" rx="5.2" ry="3.1" fill="#FF8FB1" opacity=".7"/>
+  <!-- wistful half-closed eyes looking down at the sun -->
+  <ellipse cx="24.2" cy="27.8" rx="4.6" ry="3.2" fill="#3b2f4f"/>
+  <ellipse cx="39.8" cy="27.8" rx="4.6" ry="3.2" fill="#3b2f4f"/>
+  <circle cx="23.4" cy="28.6" r="1.35" fill="#fff"/>
+  <circle cx="39" cy="28.6" r="1.35" fill="#fff"/>
+  <path d="M26.5 36.8 Q32 38.6 37.5 36.8" stroke="#3b2f4f" stroke-width="3" stroke-linecap="round"/>
+</svg>

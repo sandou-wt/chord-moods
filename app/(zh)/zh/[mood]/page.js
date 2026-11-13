@@ -1,17 +1,17 @@
 import { notFound } from "next/navigation";
-import { MoodView } from "@/components/Views";
-import { MOODS, moodBySlug } from "@/lib/moods";
+import { CatalogView } from "@/components/Views";
+import { PAGES, pageBySlug } from "@/lib/catalog";
 import { T } from "@/lib/i18n";
 import { alternates } from "@/lib/site";
 
 const LANG = "zh";
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return MOODS.map((m) => ({ mood: m.slug }));
+  return PAGES.map((p) => ({ mood: p.slug }));
 }
 
 export function generateMetadata({ params }) {
-  const m = moodBySlug(params.mood);
+  const m = pageBySlug(params.mood);
   if (!m) return {};
   const t = T[LANG];
   return {
@@ -23,7 +23,7 @@ export function generateMetadata({ params }) {
 }
 
 export default function Page({ params }) {
-  const m = moodBySlug(params.mood);
+  const m = pageBySlug(params.mood);
   if (!m) notFound();
-  return <MoodView lang={LANG} mood={m} />;
+  return <CatalogView lang={LANG} page={m} />;
 }

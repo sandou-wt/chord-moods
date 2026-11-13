@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="gaGlow" cx="38%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#FFF6B0" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#C9B8FF" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#C9B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gaBug" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDE8"/>
+      <stop offset="40%" stop-color="#FFE56A"/>
+      <stop offset="100%" stop-color="#FFE56A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="34" r="30" fill="url(#gaGlow)"/>
+  <!-- firefly glow + body, large -->
+  <circle cx="52" cy="24" r="11" fill="url(#gaBug)"/>
+  <ellipse cx="52" cy="24" rx="5.2" ry="6.4" fill="#FFF4A0" stroke="#3b2f4f" stroke-width="2.2"/>
+  <path d="M47.6 21.5 Q44 18.5 45.2 23.5" fill="#E8F2C4" stroke="#3b2f4f" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M56.4 21.5 Q60 18.5 58.8 23.5" fill="#E8F2C4" stroke="#3b2f4f" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="52" cy="22.4" r="1.1" fill="#3b2f4f"/>
+  <!-- face, looking right at the bug -->
+  <circle cx="24" cy="36" r="20.5" fill="#C9B8FF" stroke="#3b2f4f" stroke-width="3"/>
+  <path d="M13 28 C17 23 25 22 31 25" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <ellipse cx="14" cy="40" rx="5.2" ry="3.1" fill="#FF8FB1" opacity=".75"/>
+  <ellipse cx="33.5" cy="40" rx="5.2" ry="3.1" fill="#FF8FB1" opacity=".75"/>
+  <!-- hopeful eyes looking up-right -->
+  <ellipse cx="18.5" cy="33.5" rx="4.6" ry="5.5" fill="#3b2f4f"/>
+  <ellipse cx="30.2" cy="33.5" rx="4.6" ry="5.5" fill="#3b2f4f"/>
+  <circle cx="20.4" cy="31.2" r="1.6" fill="#fff"/>
+  <circle cx="32.1" cy="31.2" r="1.6" fill="#fff"/>
+  <!-- soft smile -->
+  <path d="M19.5 43.5 Q24.5 47.8 29.5 43.5" stroke="#3b2f4f" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -28,7 +28,7 @@ function kindOf(id) {
 function SoundPicker({ lang, mood, sound, setSound }) {
   const t = T[lang];
   const [busy, setBusy] = useState(null);
-  const best = mood ? MOOD_SOUNDS[mood][0] : null;
+  const best = mood ? (MOOD_SOUNDS[mood] || ["piano"])[0] : null;
   const choose = (id) => {
     setSound(id);
     setBusy(id);

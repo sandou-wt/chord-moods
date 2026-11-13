@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { chordFeel, numeral, parseChord, pretty, transposeChord, TAG_ZH } from "@/lib/chords";
+import { chordFeel, numeral, parseChord, pretty, transposeChord, tagLabel } from "@/lib/chords";
+import DegreeFace from "./DegreeFace";
 import { T } from "@/lib/i18n";
 import { playChordTones, playProgression, stopPlayback } from "@/lib/audio";
 import { backingForCard, soundForCard, useBoard } from "./Board";
@@ -123,15 +124,16 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
             className={`chip ${idx === i ? "now" : ""} ${open === i ? "sel" : ""}`}
             style={{ "--c": c.feel.color, "--ink": c.feel.ink }}
             onClick={() => tapChord(i)}
-            aria-label={`${pretty(c.name)}: ${c.feel.tag}`}
+            aria-label={`${pretty(c.name)}: ${tagLabel(c.feel.tag, lang)}`}
           >
             {idx === i && (
               <span className="hop" aria-hidden="true">
                 ♪
               </span>
             )}
+            <DegreeFace tag={c.feel.tag} size={22} />
             <span className={`chip-name ${pretty(c.name).length > 5 ? "long" : ""}`}>{pretty(c.name)}</span>
-            <span className="chip-tag">{lang === "zh" ? TAG_ZH[c.feel.tag] : c.feel.tag}</span>
+            <span className="chip-tag">{tagLabel(c.feel.tag, lang)}</span>
           </button>
         ))}
       </div>
@@ -142,7 +144,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
           <div className="fret-info">
             <div className="fret-name">{pretty(sel.name)}</div>
             <div className="fret-tag">
-              <span aria-hidden="true">{sel.feel.emoji}</span> {lang === "zh" ? TAG_ZH[sel.feel.tag] : sel.feel.tag}
+              <DegreeFace tag={sel.feel.tag} size={22} /> {tagLabel(sel.feel.tag, lang)}
             </div>
             <div className="fret-num">{sel.num}</div>
           </div>

@@ -94,7 +94,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
 
 /* ---------- section titles, tiles */
 .sec-title { font-size: 26px; margin: 30px 0 14px; }
-.tiles { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.tiles { display: grid; gap: 12px; }
+.tiles.moods { grid-template-columns: repeat(7, 1fr); }
+.tiles.styles { grid-template-columns: repeat(5, 1fr); }
 .tile {
   position: relative; text-decoration: none; background: var(--mood); border: 2.5px solid var(--line); border-radius: 24px;
   padding: 16px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
@@ -104,7 +106,54 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
 .tile.cur { outline: 3px dashed var(--deep); outline-offset: 4px; }
 .tile-emoji { font-size: 38px; line-height: 1; display: inline-block; animation: bob 3s ease-in-out var(--d) infinite; filter: drop-shadow(0 3px 0 rgba(255,255,255,.7)); }
 .tile-name { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.15; }
+.tiles.styles .tile-name { font-size: 14px; }
 .tile-count { position: absolute; top: -9px; right: -7px; background: #fff; border: 2px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 800; padding: 1px 8px; }
+
+
+.foot-lab { font-weight: 800; color: var(--ink-soft); margin-right: 4px; }
+
+/* ---------- feeling tabs + style chips (filters, not chord chips) */
+.mood-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.mood-tab {
+  font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--ink);
+  border: 2.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: #fff;
+  display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 rgba(59,47,79,.12);
+}
+.mood-tab.on { background: var(--mood, #ffe58a); box-shadow: 0 3px 0 rgba(59,47,79,.2); }
+.tab-n, .chip-n {
+  font-size: 11px; font-weight: 800; background: rgba(255,255,255,.85); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 0 6px; line-height: 1.5;
+}
+.style-row { margin: 4px 0 8px; }
+.style-label { font-weight: 800; margin-bottom: 8px; font-size: 15px; }
+.style-chips, .style-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.style-jump { margin: 8px 0 4px; }
+.style-chip {
+  font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 999px; padding: 5px 10px;
+  background: var(--mood, #fff); display: inline-flex; align-items: center; gap: 5px;
+  text-decoration: none; box-shadow: 0 2px 0 rgba(59,47,79,.14);
+}
+.style-chip:hover { transform: translateY(-1px); }
+.style-chip.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px var(--deep, var(--line)), 0 2px 0 rgba(59,47,79,.14); }
+.style-chip.off, .style-chip:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.explore-link { margin: 8px 0 0; font-weight: 800; }
+.explore-link a { color: var(--deep, #e0668f); }
+
+
+/* ---------- degree faces (replace old degree emojis) */
+.deg-face {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: -0.3em;
+  flex: none;
+}
+.chip .deg-face { width: 24px; height: 24px; }
+.lg-tag { display: inline-flex; align-items: center; gap: 5px; }
+.legend.compact .deg-face { width: 18px; height: 18px; }
+.fret-tag { display: inline-flex; align-items: center; gap: 6px; }
 
 /* ---------- legend */
 .legend { margin: 30px 0 6px; background: #fff; border: 2.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
@@ -223,7 +272,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
 
 /* ---------- responsive */
 @media (max-width: 1000px) {
-  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tiles.moods, .tiles.styles { grid-template-columns: repeat(4, 1fr); }
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
@@ -236,10 +285,11 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
   .hero h1::after { margin: 8px auto 0; }
 
   .pills, .tip { justify-content: center; }
-  .tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tiles.moods { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tiles.styles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tiles.moods .tile:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 10px; padding: 12px; }
   .tile-emoji { font-size: 30px; }
   .tile-name { font-size: 14px; }
-  .tile:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 10px; padding: 12px; }
   .legend h2 small { display: block; margin: 4px 0 0; }
   .grid { grid-template-columns: 1fr; }
   .mood-sec-head { flex-direction: column; align-items: flex-start; }
@@ -250,6 +300,8 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
   .ctl-label .ico, .seg .ico { display: none; }
   .chip-name { font-size: 18px; }
   .sec-title { font-size: 22px; }
+  .mood-tab { font-size: 13px; padding: 5px 10px; }
+  .style-chip { font-size: 12px; padding: 4px 8px; }
 }
 
 /* ---------- instrument picker (guitar / piano) */

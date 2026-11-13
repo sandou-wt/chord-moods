@@ -1,9 +1,8 @@
-import Board from "./Board";
-import ProgressionCard from "./ProgressionCard";
+import Explore from "./Explore";
 import Legend from "./Legend";
 import Mascot, { Note, Sparkle } from "./Mascot";
-import { Footer, Header, MoodTiles } from "./Chrome";
-import { MOODS, progressionsFor } from "@/lib/moods";
+import { Footer, Header, MoodTiles, StyleTiles } from "./Chrome";
+import { STYLES } from "@/lib/catalog";
 import { MOOD_TIPS, T } from "@/lib/i18n";
 import { homePath, moodPath } from "@/lib/site";
 
@@ -44,82 +43,81 @@ export function HomeView({ lang }) {
           </div>
         </section>
 
-        <h2 className="sec-title">🧭 {t.pickMood}</h2>
-        <MoodTiles lang={lang} />
-
         <Legend lang={lang} />
 
-        <Board lang={lang}>
-          {MOODS.map((m) => {
-            const items = progressionsFor(m.id);
-            return (
-              <section key={m.id} className="mood-sec" style={{ "--mood": m.color, "--deep": m.deep }}>
-                <div className="mood-sec-head">
-                  <h2>
-                    <span aria-hidden="true">{m.emoji}</span> {lang === "zh" ? m.zh.h1 : m.en.h1}
-                  </h2>
-                  <a href={moodPath(lang, m.slug)}>{t.seeAll(items.length)}</a>
-                </div>
-                <div className="grid">
-                  {items.slice(0, 3).map((p) => (
-                    <ProgressionCard key={p.id} p={p} mood={m} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </Board>
+        <Explore lang={lang} mode="home" />
+
+        <h2 className="sec-title">🎨 {t.browseStyles}</h2>
+        <StyleTiles lang={lang} />
       </main>
       <Footer lang={lang} />
     </>
   );
 }
 
-export function MoodView({ lang, mood }) {
+export function CatalogView({ lang, page }) {
   const t = T[lang];
-  const L = lang === "zh" ? mood.zh : mood.en;
-  const tip = MOOD_TIPS[mood.id];
-  const items = progressionsFor(mood.id);
+  const L = lang === "zh" ? page.zh : page.en;
+  const tip = page.kind === "mood" ? MOOD_TIPS[page.id] : null;
+  const mascotMood = page.kind === "mood" ? page.id : undefined;
   return (
     <>
-      <Header lang={lang} slug={mood.slug} />
+      <Header lang={lang} slug={page.slug} />
       <main>
         <nav className="crumbs">
           <a href={homePath(lang)}>{t.home}</a> <span>›</span> {L.name}
         </nav>
-        <section className="hero mood-hero" style={{ "--mood": mood.color, "--deep": mood.deep }}>
+        <section className="hero mood-hero" style={{ "--mood": page.color, "--deep": page.deep }}>
           <div className="hero-text">
             <h1>
               <span className="h1-emoji" aria-hidden="true">
-                {mood.emoji}
+                {page.emoji}
               </span>{" "}
               {L.h1}
             </h1>
-            <p className="hero-sub">{t.moodSub(mood)}</p>
-            <div className="tip">
-              <span className="tip-q">💡 {lang === "zh" ? tip.zh : tip.en}</span>
-              <Legend lang={lang} tags={tip.tags} compact />
-            </div>
+            <p className="hero-sub">{t.moodSub(page)}</p>
+            {tip && (
+              <div className="tip">
+                <span className="tip-q">💡 {lang === "zh" ? tip.zh : tip.en}</span>
+                <Legend lang={lang} tags={tip.tags} compact />
+              </div>
+            )}
           </div>
           <div className="hero-art">
             <div className="hero-blob" />
-            <Mascot size={130} mood={mood.id} className="bob" />
+            <Mascot size={130} mood={mascotMood} className="bob" />
             <Doodles />
           </div>
         </section>
 
-        <Board lang={lang} mood={mood.id}>
-          <div className="grid">
-            {items.map((p) => (
-              <ProgressionCard key={p.id} p={p} mood={mood} />
+        {page.kind === "style" && (
+          <nav className="style-jump" aria-label={t.stylesLabel}>
+            {STYLES.map((s) => (
+              <a
+                key={s.id}
+                href={moodPath(lang, s.slug)}
+                className={`style-chip ${s.id === page.id ? "on" : ""}`}
+                style={{ "--mood": s.color, "--deep": s.deep }}
+              >
+                <span aria-hidden="true">{s.emoji}</span> {lang === "zh" ? s.zh.short : s.en.short}
+                <span className="chip-n">{s.count}</span>
+              </a>
             ))}
-          </div>
-        </Board>
+          </nav>
+        )}
+
+        <Explore lang={lang} mode={page.kind} page={page} />
 
         <h2 className="sec-title">🧭 {t.otherMoods}</h2>
-        <MoodTiles lang={lang} current={mood.id} />
+        <MoodTiles lang={lang} current={page.kind === "mood" ? page.id : undefined} />
+
+        <h2 className="sec-title">🎨 {t.otherStyles}</h2>
+        <StyleTiles lang={lang} current={page.kind === "style" ? page.id : undefined} />
       </main>
       <Footer lang={lang} />
     </>
   );
 }
+
+/** @deprecated alias */
+export const MoodView = CatalogView;

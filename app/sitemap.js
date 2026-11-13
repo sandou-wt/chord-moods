@@ -1,10 +1,10 @@
-import { MOODS } from "@/lib/moods";
+import { PAGES } from "@/lib/catalog";
 import { ORIGIN, alternates } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  const pages = [null, ...MOODS.map((m) => m.slug)];
+  const pages = [null, ...PAGES.map((p) => p.slug)];
   return pages.flatMap((slug) =>
     ["en", "zh"].map((lang) => {
       const a = alternates(lang, slug);

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <!-- void suggestion -->
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#EDE4F5" stroke="#3b2f4f" stroke-width="3"/>
+  <!-- big cliff, left and bottom-left, sharp drop -->
+  <path d="M2 2 L2 62 L38 62 L38 40 L28 36 L28 2 Z" fill="#6B5A4A" stroke="#3b2f4f" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- cliff top grass/edge highlight -->
+  <path d="M2 2 H28 V36 L38 40" fill="none" stroke="#3b2f4f" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M2 8 H26" stroke="#8C7A68" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- teetering face, rotated, center on the edge so right half hangs in the void -->
+  <g transform="rotate(-18 36 28)">
+    <circle cx="36" cy="26" r="16.5" fill="#FF8A95" stroke="#3b2f4f" stroke-width="3"/>
+    <path d="M26 20 C29 16 35 15 41 18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".65"/>
+    <ellipse cx="29" cy="29" rx="4" ry="2.4" fill="#FF8FB1" opacity=".7"/>
+    <ellipse cx="43" cy="29" rx="4" ry="2.4" fill="#FF8FB1" opacity=".7"/>
+    <!-- eyes looking DOWN -->
+    <ellipse cx="30.5" cy="25.5" rx="3.8" ry="4.6" fill="#3b2f4f"/>
+    <ellipse cx="41.5" cy="25.5" rx="3.8" ry="4.6" fill="#3b2f4f"/>
+    <circle cx="30.8" cy="27.4" r="1.25" fill="#fff"/>
+    <circle cx="41.8" cy="27.4" r="1.25" fill="#fff"/>
+    <!-- shocked mouth -->
+    <ellipse cx="36" cy="34.6" rx="3.4" ry="4.0" fill="#3b2f4f"/>
+  </g>
+  <!-- wobbly motion lines -->
+  <path d="M48 10 Q52 14 48 18" stroke="#3b2f4f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M53 14 Q57 18 53 23" stroke="#3b2f4f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- falling pebbles -->
+  <circle cx="46" cy="46" r="3.2" fill="#8A7560" stroke="#3b2f4f" stroke-width="1.8"/>
+  <circle cx="52" cy="53" r="2.4" fill="#8A7560" stroke="#3b2f4f" stroke-width="1.6"/>
+  <circle cx="44" cy="56" r="1.8" fill="#8A7560" stroke="#3b2f4f" stroke-width="1.5"/>
+</svg>
