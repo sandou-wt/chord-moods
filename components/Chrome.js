@@ -17,7 +17,7 @@ export function Header({ lang, slug }) {
       <a className="logo" href={homePath(lang)}>
         <Mascot size={34} />
         <span>
-          Chord<b>Steps</b>
+          Chord<b>Moods</b>
         </span>
       </a>
       <nav className="lang" aria-label="Language">

@@ -43,8 +43,6 @@ export function HomeView({ lang }) {
           </div>
         </section>
 
-        <Legend lang={lang} />
-
         <Explore lang={lang} mode="home" />
 
         <h2 className="sec-title">🎨 {t.browseStyles}</h2>

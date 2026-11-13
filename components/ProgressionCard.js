@@ -20,6 +20,8 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
   const [open, setOpen] = useState(defaultOpen);
   const [burst, setBurst] = useState(0);
   const mine = useRef(false);
+  const restarting = useRef(false);
+  const mounted = useRef(false);
 
   const chords = useMemo(
     () =>
@@ -30,8 +32,47 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
     [p.chords, keyName]
   );
 
+  const toObj = (name) => {
+    const c = parseChord(name);
+    return { tones: c.tones, bass: c.bass };
+  };
+
+  const beginPlay = () => {
+    // playProgression() always stopAll()s first, which emits cs-audio-stop.
+    // Hold ownership through that so a mid-play settings restart still sees this card as active.
+    restarting.current = true;
+    mine.current = true;
+    setState("loading");
+    setIdx(-1);
+    setBurst((b) => b + 1);
+    playProgression(
+      chords.map((c) => toObj(c.name)),
+      {
+        style,
+        sound,
+        backing,
+        loop,
+        onStart: () => setState("playing"),
+        onIndex: (i) => {
+          setState("playing");
+          setIdx(i);
+        },
+        onEnd: () => {
+          mine.current = false;
+          setState("idle");
+          setIdx(-1);
+        },
+      }
+    ).catch(() => {
+      mine.current = false;
+      setState("idle");
+    });
+    restarting.current = false;
+  };
+
   useEffect(() => {
     const onStop = () => {
+      if (restarting.current) return;
       if (!mine.current) return;
       mine.current = false;
       setState("idle");
@@ -41,35 +82,23 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
     return () => window.removeEventListener("cs-audio-stop", onStop);
   }, []);
 
-  const toObj = (name) => {
-    const c = parseChord(name);
-    return { tones: c.tones, bass: c.bass };
-  };
+  // Mid-play changes to instrument, rhythm, backing, or loop: stop cleanly and
+  // restart this same progression from the top with the new settings.
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    if (!mine.current) return;
+    beginPlay();
+  }, [style, sound, backing, loop]); // eslint-disable-line react-hooks/exhaustive-deps -- beginPlay reads latest render values
 
   const play = () => {
     if (state !== "idle") {
       stopPlayback();
       return;
     }
-    playProgression(chords.map((c) => toObj(c.name)), {
-      style,
-      sound,
-      backing,
-      loop,
-      onStart: () => setState("playing"),
-      onIndex: (i) => {
-        setState("playing");
-        setIdx(i);
-      },
-      onEnd: () => {
-        mine.current = false;
-        setState("idle");
-        setIdx(-1);
-      },
-    }).catch(() => setState("idle"));
-    mine.current = true;
-    setState("loading");
-    setBurst((b) => b + 1);
+    beginPlay();
   };
 
   const tapChord = (i) => {
