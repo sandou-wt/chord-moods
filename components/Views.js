@@ -108,7 +108,7 @@ export function MoodView({ lang, mood }) {
           </div>
         </section>
 
-        <Board lang={lang}>
+        <Board lang={lang} mood={mood.id}>
           <div className="grid">
             {items.map((p) => (
               <ProgressionCard key={p.id} p={p} mood={mood} />
