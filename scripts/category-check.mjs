@@ -74,33 +74,33 @@ function seoCheck(urlPath, expect) {
 
 seoCheck("", {
   titlePart: "175",
-  canonical: "https://chord-moods.vercel.app/",
+  canonical: "https://chordmoods.com/",
   langs: {
-    en: "https://chord-moods.vercel.app/",
-    "zh-Hans": "https://chord-moods.vercel.app/zh/",
-    "x-default": "https://chord-moods.vercel.app/",
+    en: "https://chordmoods.com/",
+    "zh-Hans": "https://chordmoods.com/zh/",
+    "x-default": "https://chordmoods.com/",
   },
 });
 seoCheck("zh", {
   titlePart: "175",
-  canonical: "https://chord-moods.vercel.app/zh/",
+  canonical: "https://chordmoods.com/zh/",
   langs: {
-    en: "https://chord-moods.vercel.app/",
-    "zh-Hans": "https://chord-moods.vercel.app/zh/",
-    "x-default": "https://chord-moods.vercel.app/",
+    en: "https://chordmoods.com/",
+    "zh-Hans": "https://chordmoods.com/zh/",
+    "x-default": "https://chordmoods.com/",
   },
 });
 for (const p of [...MOODS, ...STYLES]) {
   for (const lang of ["en", "zh"]) {
     const urlPath = lang === "zh" ? `zh/${p.slug}` : p.slug;
-    const canon = `https://chord-moods.vercel.app/${lang === "zh" ? "zh/" : ""}${p.slug}/`;
+    const canon = `https://chordmoods.com/${lang === "zh" ? "zh/" : ""}${p.slug}/`;
     seoCheck(urlPath, {
       titlePart: String(p.count),
       canonical: canon,
       langs: {
-        en: `https://chord-moods.vercel.app/${p.slug}/`,
-        "zh-Hans": `https://chord-moods.vercel.app/zh/${p.slug}/`,
-        "x-default": `https://chord-moods.vercel.app/${p.slug}/`,
+        en: `https://chordmoods.com/${p.slug}/`,
+        "zh-Hans": `https://chordmoods.com/zh/${p.slug}/`,
+        "x-default": `https://chordmoods.com/${p.slug}/`,
       },
     });
   }
