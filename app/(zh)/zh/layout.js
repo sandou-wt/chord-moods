@@ -5,6 +5,7 @@ import { ORIGIN } from "@/lib/site";
 export const metadata = {
   metadataBase: new URL(ORIGIN),
   icons: { icon: "/favicon.svg" },
+  verification: { google: "5WuhG3BRKtDMQ0ElPQxAu0L7ORodJW-lde-3sbyns18" },
 };
 export const viewport = { themeColor: "#FFF6EC" };
 
