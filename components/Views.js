@@ -1,5 +1,5 @@
 import Explore from "./Explore";
-import Legend from "./Legend";
+import Legend, { QualityMarks } from "./Legend";
 import Mascot, { Note, Sparkle } from "./Mascot";
 import { Footer, Header, MoodTiles, StyleTiles } from "./Chrome";
 import { STYLES } from "@/lib/catalog";
@@ -42,6 +42,8 @@ export function HomeView({ lang }) {
             <Doodles />
           </div>
         </section>
+
+        <QualityMarks lang={lang} />
 
         <Explore lang={lang} mode="home" />
 
@@ -87,6 +89,8 @@ export function CatalogView({ lang, page }) {
             <Doodles />
           </div>
         </section>
+
+        <QualityMarks lang={lang} />
 
         {page.kind === "style" && (
           <nav className="style-jump" aria-label={t.stylesLabel}>

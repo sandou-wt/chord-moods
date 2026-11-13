@@ -1,5 +1,5 @@
-import DegreeFace from "./DegreeFace";
-import { LEGEND, paletteFor, tagLabel } from "@/lib/chords";
+import DegreeFace, { QualityBadge } from "./DegreeFace";
+import { LEGEND, QUALITY_LEGEND, paletteFor, tagLabel } from "@/lib/chords";
 import { T } from "@/lib/i18n";
 
 const NUM = { home: "I", longing: "vi", open: "IV", tension: "V", wander: "ii", wistful: "iii", rebel: "♭VII", gaze: "♭VI", pull: "III/VI", eerie: "♭V", edge: "vii°", mystery: "♭II", bold: "♭III", lift: "II", dusk: "i", glimmer: "vii", hazy: "v", ache: "iv" };
@@ -27,5 +27,25 @@ export default function Legend({ lang, tags = LEGEND, compact = false }) {
         })}
       </ul>
     </section>
+  );
+}
+
+/** Slim key of quality badges + words (option A). */
+export function QualityMarks({ lang }) {
+  const t = T[lang];
+  return (
+    <div className="q-marks" aria-label={t.qualityMarks}>
+      <span className="q-marks-lab">✨ {t.qualityMarks}</span>
+      <ul>
+        {QUALITY_LEGEND.map((m) => (
+          <li key={m.id}>
+            <span className="q-marks-ico" aria-hidden="true">
+              <QualityBadge kind={m.badge} />
+            </span>
+            <span>{lang === "zh" ? m.zh : m.en}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

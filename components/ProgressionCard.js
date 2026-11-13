@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { chordFeel, numeral, parseChord, pretty, transposeChord, tagLabel } from "@/lib/chords";
+import { chordFeel, feelLabel, numeral, parseChord, pretty, transposeChord } from "@/lib/chords";
 import DegreeFace from "./DegreeFace";
 import { T } from "@/lib/i18n";
 import { playChordTones, playProgression, stopPlayback } from "@/lib/audio";
@@ -153,16 +153,16 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
             className={`chip ${idx === i ? "now" : ""} ${open === i ? "sel" : ""}`}
             style={{ "--c": c.feel.color, "--ink": c.feel.ink }}
             onClick={() => tapChord(i)}
-            aria-label={`${pretty(c.name)}: ${tagLabel(c.feel.tag, lang)}`}
+            aria-label={`${pretty(c.name)}: ${feelLabel(c.feel, lang)}`}
           >
             {idx === i && (
               <span className="hop" aria-hidden="true">
                 ♪
               </span>
             )}
-            <DegreeFace tag={c.feel.tag} size={22} />
+            <DegreeFace tag={c.feel.tag} mod={c.feel.mod} size={22} />
             <span className={`chip-name ${pretty(c.name).length > 5 ? "long" : ""}`}>{pretty(c.name)}</span>
-            <span className="chip-tag">{tagLabel(c.feel.tag, lang)}</span>
+            <span className={`chip-tag${feelLabel(c.feel, lang).length > 8 ? " long" : ""}`}>{feelLabel(c.feel, lang)}</span>
           </button>
         ))}
       </div>
@@ -173,7 +173,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
           <div className="fret-info">
             <div className="fret-name">{pretty(sel.name)}</div>
             <div className="fret-tag">
-              <DegreeFace tag={sel.feel.tag} size={22} /> {tagLabel(sel.feel.tag, lang)}
+              <DegreeFace tag={sel.feel.tag} mod={sel.feel.mod} size={22} /> {feelLabel(sel.feel, lang)}
             </div>
             <div className="fret-num">{sel.num}</div>
           </div>
