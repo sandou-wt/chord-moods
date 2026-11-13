@@ -10,7 +10,7 @@ import Fretboard from "./Fretboard";
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export default function ProgressionCard({ p, mood, defaultOpen = null }) {
-  const { keyName, style, lang, sound: picked, backing: backingPick } = useBoard();
+  const { keyName, style, lang, sound: picked, backing: backingPick, loop } = useBoard();
   const sound = soundForCard(picked, mood.id);
   const backing = backingForCard(backingPick, sound);
   const t = T[lang];
@@ -54,6 +54,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
       style,
       sound,
       backing,
+      loop,
       onStart: () => setState("playing"),
       onIndex: (i) => {
         setState("playing");

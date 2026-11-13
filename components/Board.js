@@ -4,9 +4,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { KEYS, pretty } from "@/lib/chords";
 import { T } from "@/lib/i18n";
 import { MOOD_SOUNDS, SOUNDS, SOUND_IDS, defaultSoundFor, layersOf } from "@/lib/instruments";
-import { loadSound, preloadSound, unlockOnGesture } from "@/lib/audio";
+import { loadSound, preloadSound, setPlaybackLoop, unlockOnGesture } from "@/lib/audio";
 
-const Ctx = createContext({ keyName: "C", style: "fingerpick", lang: "en", sound: null, backing: null });
+const Ctx = createContext({ keyName: "C", style: "fingerpick", lang: "en", sound: null, backing: null, loop: false });
 export const useBoard = () => useContext(Ctx);
 
 const STYLE_ICONS = { fingerpick: "🌊", pop: "🥁", ballad: "🌙" };
@@ -62,10 +62,31 @@ export default function Board({ lang, mood = null, children }) {
   // mood pages start on the mood's best instrument; home starts on "mood match"
   const [sound, setSound] = useState(mood ? defaultSoundFor(mood) : null);
   const [backing, setBacking] = useState(null); // null = auto: on for guitar, off for piano
+  const [loop, setLoop] = useState(false);
+  const [loopReady, setLoopReady] = useState(false);
   const t = T[lang];
   const kind = kindOf(sound || (mood ? defaultSoundFor(mood) : "piano"));
   const labels = t.stylesBy[kind] || t.styles;
   const backingOn = backing ?? kind === "guitar";
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("cs-loop") === "1") setLoop(true);
+    } catch {
+      /* private mode */
+    }
+    setLoopReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loopReady) return;
+    setPlaybackLoop(loop);
+    try {
+      localStorage.setItem("cs-loop", loop ? "1" : "0");
+    } catch {
+      /* private mode */
+    }
+  }, [loop, loopReady]);
 
   useEffect(() => {
     const wanted = sound ? [sound] : mood ? [defaultSoundFor(mood)] : ["piano", "guitar"];
@@ -79,7 +100,7 @@ export default function Board({ lang, mood = null, children }) {
   }, [sound, mood]);
 
   return (
-    <Ctx.Provider value={{ keyName, style, lang, sound, backing }}>
+    <Ctx.Provider value={{ keyName, style, lang, sound, backing, loop }}>
       <div className="controls" role="toolbar">
         <label className="ctl">
           <span className="ctl-label"><span className="ico" aria-hidden="true">🎼 </span>{t.key}</span>
@@ -107,6 +128,15 @@ export default function Board({ lang, mood = null, children }) {
           title={t.backing}
         >
           <span aria-hidden="true">🥁</span> {t.backing}
+        </button>
+        <button
+          type="button"
+          className={`ctl loop ${loop ? "on" : ""}`}
+          onClick={() => setLoop(!loop)}
+          aria-pressed={loop}
+          title={t.loop}
+        >
+          <span aria-hidden="true">🔁</span> {t.loop}
         </button>
       </div>
       {children}
