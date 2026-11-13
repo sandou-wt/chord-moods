@@ -4,13 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { chordFeel, feelLabel, numeral, parseChord, pretty, transposeChord } from "@/lib/chords";
 import DegreeFace from "./DegreeFace";
 import { T } from "@/lib/i18n";
+import { progressionPath } from "@/lib/site";
 import { playChordTones, playProgression, stopPlayback } from "@/lib/audio";
 import { backingForCard, soundForCard, useBoard } from "./Board";
 import Fretboard from "./Fretboard";
 
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
 
-export default function ProgressionCard({ p, mood, defaultOpen = null }) {
+export default function ProgressionCard({ p, mood, defaultOpen = null, linked = true }) {
   const { keyName, style, lang, sound: picked, backing: backingPick, loop } = useBoard();
   const sound = soundForCard(picked, mood.id);
   const backing = backingForCard(backingPick, sound);
@@ -117,7 +118,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
           {mood.emoji}
         </span>
         <div className="card-title">
-          <h3>{name}</h3>
+          <h3>{linked && p.slug ? <a className="card-link" href={progressionPath(lang, p.slug)}>{name}</a> : name}</h3>
           {sub ? <p className="card-sub">{sub}</p> : null}
           <p className="numerals">{chords.map((c) => c.num).join(" · ")}</p>
         </div>

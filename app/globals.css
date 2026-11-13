@@ -367,3 +367,107 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
   border-radius: 999px; padding: 5px 11px; cursor: pointer; opacity: .65;
 }
 .ctl.backing.on, .ctl.loop.on { border-style: solid; background: #e6f8dc; opacity: 1; animation: snd-pop .35s ease; }
+
+
+/* ---------- SEO typography: tidy, not shouty ---------- */
+.seo-intro {
+  max-width: 62ch;
+  margin: 8px 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.faq {
+  margin: 28px 0 10px;
+  max-width: 760px;
+}
+.faq h2, .why h2, .related h2 {
+  font-family: var(--font-display), "Fredoka", sans-serif;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.faq details {
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 2px 16px;
+  margin: 0 0 8px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 10px 0;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before {
+  content: "▸ ";
+  color: var(--deep, #e0668f);
+}
+.faq details[open] summary::before { content: "▾ "; }
+.faq details p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.why {
+  max-width: 62ch;
+  margin: 22px 0 8px;
+}
+.why p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.related { margin: 22px 0 8px; }
+.related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.related a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+  color: inherit;
+  font-weight: 800;
+}
+.related a:hover { border-color: var(--deep, #e0668f); }
+.rel-nums { font-size: 12px; color: var(--ink-soft); font-weight: 800; }
+
+.card-link { color: inherit; text-decoration: none; }
+.card-link:hover { text-decoration: underline wavy #e0668f; }
+
+.prog-head { margin: 8px 0 16px; }
+.prog-kicker {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  font-weight: 800; font-size: 13px; margin: 0 0 8px;
+}
+.prog-kicker a { color: var(--deep, #e0668f); text-decoration: none; }
+.prog-kicker a:hover { text-decoration: underline wavy #e0668f; }
+.prog-head h1 {
+  font-family: var(--font-display), "Fredoka", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+.prog-nums { margin: 6px 0 0; font-weight: 800; color: var(--ink-soft); letter-spacing: .3px; }
+.prog-card { max-width: 560px; }
+@media (max-width: 700px) {
+  .seo-intro, .why p, .faq details p { font-size: 14px; }
+  .related ul { grid-template-columns: 1fr; }
+}

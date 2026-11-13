@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CatalogView } from "@/components/Views";
 import { PAGES, pageBySlug } from "@/lib/catalog";
 import { T } from "@/lib/i18n";
-import { alternates } from "@/lib/site";
+import { socialMeta } from "@/lib/seo";
 
 const LANG = "zh";
 export const dynamicParams = false;
@@ -14,12 +14,13 @@ export function generateMetadata({ params }) {
   const m = pageBySlug(params.mood);
   if (!m) return {};
   const t = T[LANG];
-  return {
+  return socialMeta({
     title: t.moodTitle(m),
     description: t.moodDesc(m),
-    alternates: alternates(LANG, m.slug),
-    openGraph: { title: t.moodTitle(m), description: t.moodDesc(m), locale: "zh_CN", type: "website" },
-  };
+    lang: LANG,
+    slug: m.slug,
+    imageId: m.kind === "style" ? m.stem : m.id,
+  });
 }
 
 export default function Page({ params }) {

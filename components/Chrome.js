@@ -1,6 +1,6 @@
 import Mascot from "./Mascot";
 import { MOODS, STYLES } from "@/lib/catalog";
-import { BRAND, homePath, moodPath } from "@/lib/site";
+import { BRAND, homePath, moodPath, progressionPath } from "@/lib/site";
 import { T } from "@/lib/i18n";
 
 const CREDITS = [
@@ -9,9 +9,13 @@ const CREDITS = [
 ];
 
 /** Header with logo and EN / 中文 switcher pointing at the same page in the other language. */
-export function Header({ lang, slug }) {
-  const other = lang === "zh" ? "en" : "zh";
-  const href = slug ? moodPath(other, slug) : homePath(other);
+export function Header({ lang, slug, kind = "catalog" }) {
+  const pathFor = (l) =>
+    kind === "progression"
+      ? progressionPath(l, slug)
+      : slug
+        ? moodPath(l, slug)
+        : homePath(l);
   return (
     <header className="site-header">
       <a className="logo" href={homePath(lang)}>
@@ -21,10 +25,10 @@ export function Header({ lang, slug }) {
         </span>
       </a>
       <nav className="lang" aria-label="Language">
-        <a href={lang === "en" ? undefined : href} className={lang === "en" ? "on" : ""} hrefLang="en" lang="en">
+        <a href={pathFor("en")} className={lang === "en" ? "on" : ""} hrefLang="en" lang="en">
           EN
         </a>
-        <a href={lang === "zh" ? undefined : href} className={lang === "zh" ? "on" : ""} hrefLang="zh-Hans" lang="zh-Hans">
+        <a href={pathFor("zh")} className={lang === "zh" ? "on" : ""} hrefLang="zh-Hans" lang="zh-Hans">
           中文
         </a>
       </nav>

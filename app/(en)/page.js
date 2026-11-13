@@ -1,14 +1,13 @@
 import { HomeView } from "@/components/Views";
 import { T } from "@/lib/i18n";
-import { alternates } from "@/lib/site";
+import { socialMeta } from "@/lib/seo";
 
 const LANG = "en";
-export const metadata = {
+export const metadata = socialMeta({
   title: T[LANG].homeTitle,
   description: T[LANG].homeDesc,
-  alternates: alternates(LANG),
-  openGraph: { title: T[LANG].homeTitle, description: T[LANG].homeDesc, locale: "en_US", type: "website" },
-};
+  lang: LANG,
+});
 
 export default function Page() {
   return <HomeView lang={LANG} />;

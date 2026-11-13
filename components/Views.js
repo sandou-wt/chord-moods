@@ -2,9 +2,14 @@ import Explore from "./Explore";
 import Legend, { QualityMarks } from "./Legend";
 import Mascot, { Note, Sparkle } from "./Mascot";
 import { Footer, Header, MoodTiles, StyleTiles } from "./Chrome";
-import { STYLES } from "@/lib/catalog";
+import Board from "./Board";
+import ProgressionCard from "./ProgressionCard";
+import { Breadcrumbs, FaqList, JsonLd, RelatedList, SeoIntro } from "./Seo";
+import { STYLES, moodById, relatedItems, styleById } from "@/lib/catalog";
 import { MOOD_TIPS, T } from "@/lib/i18n";
-import { homePath, moodPath } from "@/lib/site";
+import { pageCopy } from "@/lib/seo-copy";
+import { explainProgression, jsonLdBreadcrumbs, jsonLdFaq, jsonLdWebPage, jsonLdWebsite, numeralLine } from "@/lib/seo";
+import { homePath, moodPath, ogIdFor, ogImagePath, progressionPath } from "@/lib/site";
 
 function Doodles() {
   return (
@@ -22,6 +27,8 @@ export function HomeView({ lang }) {
   const t = T[lang];
   return (
     <>
+      <JsonLd data={jsonLdWebsite(lang)} />
+      <JsonLd data={jsonLdBreadcrumbs([{ name: t.home, url: homePath(lang) }])} />
       <Header lang={lang} />
       <main>
         <section className="hero">
@@ -58,13 +65,28 @@ export function CatalogView({ lang, page }) {
   const L = lang === "zh" ? page.zh : page.en;
   const tip = page.kind === "mood" ? MOOD_TIPS[page.id] : null;
   const mascotMood = page.kind === "mood" ? page.id : undefined;
+  const copy = pageCopy(page);
+  const kw = lang === "zh" ? L.h1 : page.en.kw;
+  const crumbs = [
+    { name: t.home, href: homePath(lang), url: homePath(lang) },
+    { name: L.name, url: moodPath(lang, page.slug) },
+  ];
   return (
     <>
+      <JsonLd data={jsonLdBreadcrumbs(crumbs)} />
+      {copy?.faq?.[lang] && <JsonLd data={jsonLdFaq(copy.faq[lang])} />}
+      <JsonLd
+        data={jsonLdWebPage({
+          name: t.moodTitle(page),
+          description: t.moodDesc(page),
+          url: moodPath(lang, page.slug),
+          lang,
+          image: ogImagePath(ogIdFor(page)),
+        })}
+      />
       <Header lang={lang} slug={page.slug} />
       <main>
-        <nav className="crumbs">
-          <a href={homePath(lang)}>{t.home}</a> <span>›</span> {L.name}
-        </nav>
+        <Breadcrumbs items={crumbs} />
         <section className="hero mood-hero" style={{ "--mood": page.color, "--deep": page.deep }}>
           <div className="hero-text">
             <h1>
@@ -88,6 +110,8 @@ export function CatalogView({ lang, page }) {
           </div>
         </section>
 
+        {copy?.intro?.[lang] && <SeoIntro>{copy.intro[lang]}</SeoIntro>}
+
         <QualityMarks lang={lang} />
 
         {page.kind === "style" && (
@@ -108,11 +132,84 @@ export function CatalogView({ lang, page }) {
 
         <Explore lang={lang} mode={page.kind} page={page} />
 
+        {copy?.faq?.[lang] && <FaqList lang={lang} keyword={kw} items={copy.faq[lang]} />}
+
         <h2 className="sec-title">🧭 {t.otherMoods}</h2>
         <MoodTiles lang={lang} current={page.kind === "mood" ? page.id : undefined} />
 
         <h2 className="sec-title">🎨 {t.otherStyles}</h2>
         <StyleTiles lang={lang} current={page.kind === "style" ? page.id : undefined} />
+      </main>
+      <Footer lang={lang} />
+    </>
+  );
+}
+
+export function ProgressionView({ lang, item }) {
+  const t = T[lang];
+  const mood = moodById(item.mood);
+  const name = lang === "zh" ? item.zh : item.en;
+  const sub = item.sub?.[lang] || item.sub?.en;
+  const nums = numeralLine(item.chords);
+  const tip = MOOD_TIPS[mood.id];
+  const why = explainProgression(item, lang, { mood, tip });
+  const L = lang === "zh" ? mood.zh : mood.en;
+  const styles = (item.styles || []).map((id) => styleById(id)).filter(Boolean);
+  const crumbs = [
+    { name: t.home, href: homePath(lang), url: homePath(lang) },
+    { name: L.name, href: moodPath(lang, mood.slug), url: moodPath(lang, mood.slug) },
+    { name, url: progressionPath(lang, item.slug) },
+  ];
+  const related = relatedItems(item, 6).map((p) => ({
+    id: p.id,
+    name: lang === "zh" ? p.zh : p.en,
+    nums: numeralLine(p.chords),
+    href: progressionPath(lang, p.slug),
+  }));
+  const pageUrl = progressionPath(lang, item.slug);
+  return (
+    <>
+      <JsonLd data={jsonLdBreadcrumbs(crumbs)} />
+      <JsonLd
+        data={jsonLdWebPage({
+          name: t.progTitle(name, nums),
+          description: t.progDesc(name, nums, lang === "zh" ? L.h1 : mood.en.kw),
+          url: pageUrl,
+          lang,
+          image: ogImagePath(mood.id),
+        })}
+      />
+      <Header lang={lang} slug={item.slug} kind="progression" />
+      <main className="page-prog" style={{ "--mood": mood.color, "--deep": mood.deep }}>
+        <Breadcrumbs items={crumbs} />
+        <header className="prog-head">
+          <p className="prog-kicker">
+            <a href={moodPath(lang, mood.slug)}>
+              {mood.emoji} {L.name}
+            </a>
+            {styles.map((s) => (
+              <a key={s.id} href={moodPath(lang, s.slug)} className="prog-style">
+                {s.emoji} {lang === "zh" ? s.zh.short : s.en.short}
+              </a>
+            ))}
+          </p>
+          <h1>{name}</h1>
+          {sub ? <p className="hero-sub">{sub}</p> : null}
+          <p className="prog-nums">{nums}</p>
+        </header>
+
+        <Board lang={lang} mood={mood.id}>
+          <div className="prog-card">
+            <ProgressionCard p={item} mood={mood} defaultOpen={0} linked={false} />
+          </div>
+        </Board>
+
+        <section className="why" aria-labelledby="why-h">
+          <h2 id="why-h">{t.whyTitle}</h2>
+          <p>{why}</p>
+        </section>
+
+        {related.length > 0 && <RelatedList lang={lang} items={related} />}
       </main>
       <Footer lang={lang} />
     </>
