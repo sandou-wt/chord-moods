@@ -20,6 +20,7 @@ SAL = "https://tonejs.github.io/audio/salamander/"
 GL = "https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/"
 VS = "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/"
 VC = "https://smpldsnds.github.io/sgossner-vcsl/"
+DGM = "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/05d5ed8befa042fd9d99a6d159dfc3673d3f8edc/Discord%20GM/Melodic/"
 EP = "https://smpldsnds.github.io/sfzinstruments-greg-sullivan-e-pianos/"
 
 def q(path):
@@ -29,43 +30,14 @@ def q(path):
 SETS = {
   "piano": (5.0, 1.5, [(n, SAL + n + ".mp3") for n in
       ["C2","Ds2","Fs2","A2","C3","Ds3","Fs3","A3","C4","Ds4","Fs4","A4","C5","Ds5","Fs5","A5","C6"]]),
-  "epiano": (4.5, 1.3, [(n, EP + "wurlitzer-ep200/samples/" + f + ".m4a") for n, f in
-      [("A1","a1mp"),("E2","e2mp"),("A2","a2mp"),("Eb3","eb3mp"),("Ab3","ab3mp"),("Db4","db4mp"),("Gb4","gb4mp"),("B4","b4mp"),("Db5","db5mp"),("G5","g5mp"),("Db6","db6mp")]]),
-  "nylon": (3.1, 0.9, [(n, GL + "acoustic_guitar_nylon-mp3/" + n + ".mp3") for n in
-      ["E2","G2","Bb2","Db3","E3","G3","Bb3","Db4","E4","G4","Bb4","Db5","E5","G5"]]),
-  # VSCO file names put middle C at C3; the note names below are the sounding pitch.
-  "strings": (5.0, 1.4, [(n, VS + q(p)) for n, p in
-      [("C2","Strings/Cello Section/susvib/susvib_C1_v1_1.wav"),
-       ("E2","Strings/Cello Section/susvib/susvib_E1_v1_1.wav"),
-       ("G2","Strings/Cello Section/susvib/susvib_G1_v1_1.wav"),
-       ("B2","Strings/Cello Section/susvib/susvib_B1_v1_1.wav"),
-       ("D3","Strings/Cello Section/susvib/susvib_D2_v1_1.wav"),
-       ("F3","Strings/Cello Section/susvib/susvib_F2_v1_1.wav"),
-       ("G3","Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav"),
-       ("B3","Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav"),
-       ("D4","Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav"),
-       ("F#4","Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav"),
-       ("A4","Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav"),
-       ("C5","Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav"),
-       ("E5","Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav"),
-       ("G5","Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav")]]),
-  "pad": (3.1, 0.6, [(n, GL + "pad_2_warm-mp3/" + n + ".mp3") for n in
-      ["C2","Eb2","Gb2","A2","C3","Eb3","Gb3","A3","C4","Eb4","Gb4","A4","C5","Eb5"]], "loop"),
-  "harp": (4.0, 1.2, [(n, VS + q("Strings/Harp/KSHarp_" + n + "_mf.wav")) for n in
-      ["D2","F2","A2","C3","E3","G3","B3","D4","F4","A4","C5","E5","G5","B5"]]),
-  "musicbox": (2.2, 0.8, [(n, GL + "music_box-mp3/" + n + ".mp3") for n in
-      ["C5","Eb5","Gb5","A5","C6","Eb6","Gb6","A6","C7"]]),
-  "kalimba": (2.0, 0.8, [(n, GL + "kalimba-mp3/" + n + ".mp3") for n in
-      ["C4","Eb4","Gb4","A4","C5","Eb5","Gb5","A5","C6"]]),
-  # VCSL marimba / vibes file names sit one octave below the sounding pitch
-  # (checked with autocorrelation); OCT below shifts them.
-  "marimba": (2.4, 0.8, [(n, VC + q("Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_" + n + "_med_01") + ".ogg") for n in
-      ["G2","B2","F3","C4","G4","B4","F5","C6"]]),
-  "vibes": (4.0, 1.2, [(n, VC + q("Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_" + n + "_v2_rr1_Main") + ".ogg") for n in
-      ["F2","C3","E3","G3","B3","D4","F4","A4","C5","E5"]]),
+  # Martin HD28 steel-string acoustic by Jeff Learman (CC0), Discord SFZ GM Bank, pinned commit.
+  # Samples carry a sustain loop (smpl chunk); short high notes are extended along it.
+  "steel": (3.6, 1.0, [(n, DGM + q("026-Acoustic Guitar (steel)/MartinGM2_" + f + "_1.wav")) for n, f in
+      [("E2","040__E2"),("G2","043__G2"),("Bb2","046_Bb2"),("Db3","049_Db3"),("E3","052__E3"),("G3","055__G3"),("Bb3","058_Bb3"),
+       ("Db4","061_Db4"),("E4","064__E4"),("Ab4","068_Ab4"),("B4","071__B4"),("D5","074__D5"),("F5","077__F5"),("Ab5","080_Ab5"),("B5","083__B5")]]),
 }
 
-OCT = {"marimba": 12, "vibes": 12}
+OCT = {}
 
 def fetch(url):
     fn = os.path.join(RAW, re.sub(r"[^A-Za-z0-9._-]", "_", url.split("://", 1)[1]))
@@ -74,6 +46,32 @@ def fetch(url):
         with urllib.request.urlopen(req, timeout=60) as r, open(fn, "wb") as f:
             f.write(r.read())
     return fn
+
+def smpl_loop(fn):
+    """(start, end) sample frames of the first loop in a WAV smpl chunk, or None."""
+    if not fn.lower().endswith(".wav"): return None
+    import struct
+    data = open(fn, "rb").read()
+    i = data.find(b"smpl")
+    if i < 0: return None
+    n = struct.unpack("<I", data[i + 36:i + 40])[0]
+    if n < 1: return None
+    start, end = struct.unpack("<II", data[i + 52:i + 60])
+    rate = struct.unpack("<I", data[data.find(b"fmt ") + 12:data.find(b"fmt ") + 16])[0]
+    return start / rate, end / rate
+
+def extend_loop(x, loop, length):
+    """Continue a looped sample to `length` seconds with a gentle decay."""
+    a, b = int(loop[0] * SR), int(loop[1] * SR)
+    n = int(length * SR) + SR
+    if b - a < 200 or len(x) >= n: return x
+    out = list(x[:b]); seg = x[a:b]
+    while sum(len(c) if not isinstance(c, float) else 1 for c in [out]) and len(out) < n:
+        out.extend(seg)
+    y = np.array(out[:n], dtype=np.float32)
+    t = np.arange(len(y) - b) / SR
+    y[b:] *= np.exp(-t / 1.4)
+    return y
 
 def decode(fn):
     out = subprocess.run(["ffmpeg", "-v", "error", "-i", fn, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
@@ -148,13 +146,16 @@ def main():
             if f.endswith(".mp3"): os.remove(os.path.join(outdir, f))
         done = []
         for name, url in items:
-            x = decode(fetch(url))
+            fn = fetch(url)
+            x = decode(fn)
+            lp = smpl_loop(fn)
+            if lp: x = extend_loop(x, lp, length)
             midi = midi_of(name) + OCT.get(inst, 0)
             got = detect_pitch(x)
             diff = float(got - midi)
             y, rms, meta = process(x, length, fade, loop)
             # fine-tune (kalimbas are not tuned to equal temperament); ignore octave errors
-            if inst == "kalimba" and 0.12 <= abs(diff) <= 0.6:
+            if inst in ("kalimba", "steel") and 0.06 <= abs(diff) <= 0.6:
                 meta = {**meta, "tune": round(-diff, 3)}
             done.append([midi, y, rms, meta, round(float(got), 2)])
         target = np.median([d[2] for d in done])

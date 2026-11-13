@@ -5,9 +5,7 @@ import { T } from "@/lib/i18n";
 
 const CREDITS = [
   { name: "Salamander Grand Piano", by: "Alexander Holm", license: "CC BY 3.0", href: "https://archive.org/details/SalamanderGrandPianoV3" },
-  { name: "Wurlitzer EP200", by: "Greg Sullivan", license: "CC BY 3.0", href: "http://www.sullivang.net/" },
-  { name: "Fluid R3 GM", by: "Frank Wen", license: "MIT", href: "https://member.keymusician.com/Member/FluidR3_GM/README.html" },
-  { name: "VSCO 2 CE + VCSL", by: "Versilian Studios", license: "CC0", href: "https://versilian-studios.com/vsco-community/" },
+  { name: "Martin HD28 guitar", by: "Jeff Learman", license: "CC0", href: "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank" },
 ];
 
 /** Header with logo and EN / 中文 switcher pointing at the same page in the other language. */

@@ -42,10 +42,9 @@ let fail = 0;
 for (const id of SOUND_IDS) {
   for (const style of ["fingerpick", "pop", "ballad"]) {
     // choose the sound through the picker popover, and the pattern via its button
-    await page.click(".snd.more");
-    const tiles = await page.$$(".snd-tile");
-    await tiles[SOUND_IDS.indexOf(id)].click();
-    const segs = await page.$$(".seg button");
+    const snd = await page.$$(".picker button");
+    await snd[SOUND_IDS.indexOf(id)].click();
+    const segs = await page.$$(".seg:not(.picker) button");
     await segs[["fingerpick", "pop", "ballad"].indexOf(style)].click();
     const t0 = Date.now();
     await page.click(".card .play");
@@ -71,11 +70,10 @@ for (const id of SOUND_IDS) {
 await page.goto(base + "/sad-chord-progressions/", { waitUntil: "networkidle0" });
 await page.evaluate(() => document.fonts.ready);
 await page.evaluate(() => window.scrollTo(0, document.querySelector(".controls").offsetTop - 60));
-await page.click(".snd.more");
 await new Promise((r) => setTimeout(r, 400));
 const bar = await page.$(".controls");
 const box = await bar.boundingBox();
-await page.screenshot({ path: `${SHOTS}/instrument-picker.png`, clip: { x: Math.max(0, box.x - 40), y: Math.max(0, box.y - 20), width: Math.min(1280, box.width + 80), height: 640 } });
+await page.screenshot({ path: `${SHOTS}/instrument-picker.png`, clip: { x: Math.max(0, box.x - 40), y: Math.max(0, box.y - 20), width: Math.min(1280, box.width + 80), height: 260 } });
 await page.goto(base + "/zh/lofi-chord-progressions/", { waitUntil: "networkidle0" });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: `${SHOTS}/instrument-picker-zh-lofi.png`, clip: { x: 0, y: 0, width: 1280, height: 900 } });
@@ -89,14 +87,9 @@ await m.screenshot({ path: `${SHOTS}/instrument-picker-mobile.png` });
 // Offline clips with the same engine
 await page.goto(base + "/?audiotest", { waitUntil: "networkidle0" });
 const CLIPS = [
-  ["lofi-epiano", "epiano", "pop", ["Cmaj7", "Am7", "Dm7", "G7"].map((x) => x)],
-  ["sad-felt-piano", "felt", "fingerpick", ["Am", "F", "C", "G"]],
-  ["happy-kalimba", "kalimba", "fingerpick", ["C", "G", "Am", "F"]],
-  ["cinematic-piano-strings", "cinema", "ballad", ["Am", "F", "C", "G"]],
-  ["dreamy-pad-musicbox", "dream", "fingerpick", ["Cmaj7", "Fmaj7", "Am7", "G"]],
-  ["groove-nylon", "nylon", "fingerpick", ["Am", "G", "F", "E"]],
-  ["piano", "piano", "fingerpick", ["C", "G", "Am", "F"]],
-  ["marimba", "marimba", "pop", ["C", "F", "G", "C"]],
+  ["final-guitar", "guitar", "fingerpick", ["Am", "F", "C", "G"]],
+  ["final-piano", "piano", "fingerpick", ["Am", "F", "C", "G"]],
+  ["final-guitar-strum", "guitar", "pop", ["C", "G", "Am", "F"]],
 ];
 const TONES = { C: ["C", "E", "G"], G: ["G", "B", "D"], Am: ["A", "C", "E"], F: ["F", "A", "C"], E: ["E", "G#", "B"], Cmaj7: ["C", "E", "G", "B"], Am7: ["A", "C", "E", "G"], Dm7: ["D", "F", "A", "C"], G7: ["G", "B", "D", "F"], Fmaj7: ["F", "A", "C", "E"] };
 for (const [name, sound, style, chords] of CLIPS) {

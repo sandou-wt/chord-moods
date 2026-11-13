@@ -10,11 +10,11 @@ Chord progressions by mood, playable in the browser. Next.js static export, depl
 - `python3 scripts/build-samples.py [set...]` → rebuild public/samples/* from the open sources
 
 ## Audio
-- lib/instruments.js: instruments, per-mood defaults (`MOOD_SOUNDS`)
-- lib/patterns.js: note patterns per instrument kind (keys / mallet / pad / guitar)
+- lib/instruments.js: the two instruments (guitar, piano) and per-mood defaults (`MOOD_SOUNDS`)
+- lib/patterns.js: note patterns per instrument kind (keys / guitar)
 - lib/audio.js: Web Audio engine. Samples prefetched when idle, decoded once on first tap, every note
   scheduled up front on the AudioContext clock; convolution reverb + per-instrument send.
 
 ## Sample credits
-See public/samples/CREDITS.md. Salamander Grand Piano (Alexander Holm, CC BY 3.0), Wurlitzer EP200
-(Greg Sullivan, CC BY 3.0), Fluid R3 GM (Frank Wen, MIT), VSCO 2 CE + VCSL (Versilian Studios, CC0).
+See public/samples/CREDITS.md. Salamander Grand Piano (Alexander Holm, CC BY 3.0) and a Martin HD28
+steel-string acoustic guitar (Jeff Learman, CC0, from the Discord SFZ GM Bank).
