@@ -20,6 +20,7 @@ SAL = "https://tonejs.github.io/audio/salamander/"
 GL = "https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/"
 VS = "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/"
 VC = "https://smpldsnds.github.io/sgossner-vcsl/"
+KG = "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-green-guitars/HEAD/Samples/green/ord/"
 DGM = "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/05d5ed8befa042fd9d99a6d159dfc3673d3f8edc/Discord%20GM/Melodic/"
 EP = "https://smpldsnds.github.io/sfzinstruments-greg-sullivan-e-pianos/"
 
@@ -30,14 +31,13 @@ def q(path):
 SETS = {
   "piano": (5.0, 1.5, [(n, SAL + n + ".mp3") for n in
       ["C2","Ds2","Fs2","A2","C3","Ds3","Fs3","A3","C4","Ds4","Fs4","A4","C5","Ds5","Fs5","A5","C6"]]),
-  # Martin HD28 steel-string acoustic by Jeff Learman (CC0), Discord SFZ GM Bank, pinned commit.
-  # Samples carry a sustain loop (smpl chunk); short high notes are extended along it.
-  "steel": (3.6, 1.0, [(n, DGM + q("026-Acoustic Guitar (steel)/MartinGM2_" + f + "_1.wav")) for n, f in
-      [("E2","040__E2"),("G2","043__G2"),("Bb2","046_Bb2"),("Db3","049_Db3"),("E3","052__E3"),("G3","055__G3"),("Bb3","058_Bb3"),
-       ("Db4","061_Db4"),("E4","064__E4"),("Ab4","068_Ab4"),("B4","071__B4"),("D5","074__D5"),("F5","077__F5"),("Ab5","080_Ab5"),("B5","083__B5")]]),
+  # Karoryfer "Black and Green Guitars": green = Gretsch Anniversary hollow-body, clean (CC0).
+  # File names put middle C at C5, so they sit one octave above the MIDI name (OCT = -12).
+  "eguitar": (3.6, 1.0, [(n, KG + "twang_" + n + "_mf_rr1.wav") for n in
+      ["e3","g3","bb3","db4","e4","g4","bb4","db5","e5","g5","bb5","db6","e6","g6"]]),
 }
 
-OCT = {}
+OCT = {"eguitar": -12}
 
 def fetch(url):
     fn = os.path.join(RAW, re.sub(r"[^A-Za-z0-9._-]", "_", url.split("://", 1)[1]))
@@ -155,7 +155,7 @@ def main():
             diff = float(got - midi)
             y, rms, meta = process(x, length, fade, loop)
             # fine-tune (kalimbas are not tuned to equal temperament); ignore octave errors
-            if inst in ("kalimba", "steel") and 0.06 <= abs(diff) <= 0.6:
+            if inst in ("eguitar",) and 0.06 <= abs(diff) <= 0.6:
                 meta = {**meta, "tune": round(-diff, 3)}
             done.append([midi, y, rms, meta, round(float(got), 2)])
         target = np.median([d[2] for d in done])

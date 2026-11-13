@@ -5,7 +5,7 @@ import { T } from "@/lib/i18n";
 
 const CREDITS = [
   { name: "Salamander Grand Piano", by: "Alexander Holm", license: "CC BY 3.0", href: "https://archive.org/details/SalamanderGrandPianoV3" },
-  { name: "Martin HD28 guitar", by: "Jeff Learman", license: "CC0", href: "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank" },
+  { name: "Black and Green Guitars (Gretsch)", by: "Karoryfer Samples", license: "CC0", href: "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars" },
 ];
 
 /** Header with logo and EN / 中文 switcher pointing at the same page in the other language. */

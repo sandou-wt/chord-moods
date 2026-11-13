@@ -16,5 +16,7 @@ Chord progressions by mood, playable in the browser. Next.js static export, depl
   scheduled up front on the AudioContext clock; convolution reverb + per-instrument send.
 
 ## Sample credits
-See public/samples/CREDITS.md. Salamander Grand Piano (Alexander Holm, CC BY 3.0) and a Martin HD28
-steel-string acoustic guitar (Jeff Learman, CC0, from the Discord SFZ GM Bank).
+See public/samples/CREDITS.md. Salamander Grand Piano (Alexander Holm, CC BY 3.0) and a clean Gretsch
+hollow-body electric guitar (Karoryfer Samples "Black and Green Guitars", CC0). Backing bass + drums are
+synthesized in the browser. `node scripts/gap-check.mjs guitar` + `python3 scripts/gap_analyze.py`
+check renders for dropouts at chord changes.

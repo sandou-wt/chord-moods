@@ -6,10 +6,15 @@ import { T } from "@/lib/i18n";
 import { MOOD_SOUNDS, SOUNDS, SOUND_IDS, defaultSoundFor, layersOf } from "@/lib/instruments";
 import { loadSound, preloadSound, unlockOnGesture } from "@/lib/audio";
 
-const Ctx = createContext({ keyName: "C", style: "fingerpick", lang: "en", sound: null });
+const Ctx = createContext({ keyName: "C", style: "fingerpick", lang: "en", sound: null, backing: null });
 export const useBoard = () => useContext(Ctx);
 
 const STYLE_ICONS = { fingerpick: "🌊", pop: "🥁", ballad: "🌙" };
+
+/** Whether a card plays bass + drums: the toggle, or on by default for guitar. */
+export function backingForCard(backing, sound) {
+  return backing ?? kindOf(sound) === "guitar";
+}
 
 /** The sound a card should use: the picked one, or its mood's best match. */
 export function soundForCard(sound, moodId) {
@@ -56,9 +61,11 @@ export default function Board({ lang, mood = null, children }) {
   const [style, setStyle] = useState("fingerpick");
   // mood pages start on the mood's best instrument; home starts on "mood match"
   const [sound, setSound] = useState(mood ? defaultSoundFor(mood) : null);
+  const [backing, setBacking] = useState(null); // null = auto: on for guitar, off for piano
   const t = T[lang];
   const kind = kindOf(sound || (mood ? defaultSoundFor(mood) : "piano"));
   const labels = t.stylesBy[kind] || t.styles;
+  const backingOn = backing ?? kind === "guitar";
 
   useEffect(() => {
     const wanted = sound ? [sound] : mood ? [defaultSoundFor(mood)] : ["piano", "guitar"];
@@ -72,7 +79,7 @@ export default function Board({ lang, mood = null, children }) {
   }, [sound, mood]);
 
   return (
-    <Ctx.Provider value={{ keyName, style, lang, sound }}>
+    <Ctx.Provider value={{ keyName, style, lang, sound, backing }}>
       <div className="controls" role="toolbar">
         <label className="ctl">
           <span className="ctl-label"><span className="ico" aria-hidden="true">🎼 </span>{t.key}</span>
@@ -92,6 +99,15 @@ export default function Board({ lang, mood = null, children }) {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className={`ctl backing ${backingOn ? "on" : ""}`}
+          onClick={() => setBacking(!backingOn)}
+          aria-pressed={backingOn}
+          title={t.backing}
+        >
+          <span aria-hidden="true">🥁</span> {t.backing}
+        </button>
       </div>
       {children}
     </Ctx.Provider>

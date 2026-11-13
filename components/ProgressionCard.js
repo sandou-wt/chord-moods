@@ -4,14 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { chordFeel, numeral, parseChord, pretty, transposeChord, TAG_ZH } from "@/lib/chords";
 import { T } from "@/lib/i18n";
 import { playChordTones, playProgression, stopPlayback } from "@/lib/audio";
-import { soundForCard, useBoard } from "./Board";
+import { backingForCard, soundForCard, useBoard } from "./Board";
 import Fretboard from "./Fretboard";
 
 const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export default function ProgressionCard({ p, mood, defaultOpen = null }) {
-  const { keyName, style, lang, sound: picked } = useBoard();
+  const { keyName, style, lang, sound: picked, backing: backingPick } = useBoard();
   const sound = soundForCard(picked, mood.id);
+  const backing = backingForCard(backingPick, sound);
   const t = T[lang];
   const [state, setState] = useState("idle"); // idle | loading | playing
   const [idx, setIdx] = useState(-1);
@@ -52,6 +53,7 @@ export default function ProgressionCard({ p, mood, defaultOpen = null }) {
     playProgression(chords.map((c) => toObj(c.name)), {
       style,
       sound,
+      backing,
       onStart: () => setState("playing"),
       onIndex: (i) => {
         setState("playing");
