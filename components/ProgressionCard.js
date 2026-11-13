@@ -118,9 +118,14 @@ export default function ProgressionCard({ p, mood, defaultOpen = null, linked = 
           {mood.emoji}
         </span>
         <div className="card-title">
-          <h3>{linked && p.slug ? <a className="card-link" href={progressionPath(lang, p.slug)}>{name}</a> : name}</h3>
+          <h3>{name}</h3>
           {sub ? <p className="card-sub">{sub}</p> : null}
           <p className="numerals">{chords.map((c) => c.num).join(" · ")}</p>
+          {linked && p.slug ? (
+            <a className="card-detail" href={progressionPath(lang, p.slug)}>
+              {t.details}
+            </a>
+          ) : null}
         </div>
         <button type="button" className="play" onClick={play} aria-label={state === "idle" ? t.play : t.stop}>
           {state === "idle" ? (

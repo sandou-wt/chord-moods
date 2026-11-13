@@ -159,7 +159,7 @@ export default function Explore({ lang, mode, page = null }) {
   const pageLink = (() => {
     if (mode === "home" && moodId !== "all" && !styleObj) {
       const m = moodById(moodId);
-      return { href: moodPath(lang, m.slug), label: t.openPage };
+      return { href: moodPath(lang, m.slug), label: t.seeAll(items.length) };
     }
     if (styleObj && (mode === "home" || mode === "mood")) {
       return { href: moodPath(lang, styleObj.slug), label: t.seeStylePage(styleObj.count) };

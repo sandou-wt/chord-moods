@@ -58,7 +58,7 @@ const M = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTo
     const intro = document.querySelector(".seo-intro")?.textContent || "";
     const faqs = [...document.querySelectorAll(".faq details")];
     const openFaqs = faqs.filter((d) => d.open).length;
-    const link = document.querySelector('a.card-link[href*="lazy-and-smooth"]');
+    const link = document.querySelector('a.card-detail[href*="lazy-and-smooth"]');
     return {
       introWords: intro.trim().split(/\s+/).length,
       introStart: intro.slice(0, 40),
@@ -71,7 +71,7 @@ const M = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTo
   });
   report(info.introWords >= 80 && info.introWords <= 120, "lofi intro words " + info.introWords + " " + info.introStart);
   report(info.faqN === 4 && info.openFaqs === 0, `lofi faq ${info.faqN} collapsed (open=${info.openFaqs})`);
-  report(info.hasLink && info.href.includes("/progressions/imaj7-vi7-ii7-v7-lazy-and-smooth/"), "card links to progression " + info.href);
+  report(info.hasLink && info.href.includes("/progressions/imaj7-vi7-ii7-v7-lazy-and-smooth/"), "card details link to progression " + info.href);
   report(info.qmarks, "lofi keeps quality marks");
   await p.close();
 }
@@ -89,7 +89,7 @@ const progUrl = "/progressions/imaj7-vi7-ii7-v7-lazy-and-smooth/";
     fret: !!document.querySelector(".fretboard") || !!document.querySelector(".fret-pop"),
     crumbs: document.querySelector(".crumbs")?.innerText.replace(/\s+/g, " ").trim(),
     footerMoods: document.querySelectorAll(".foot-moods a").length,
-    titleLinkOnPage: !!document.querySelector(".page-prog .card-link"),
+    titleLinkOnPage: !!document.querySelector(".page-prog .card-detail, .page-prog .card-link"),
   }));
   report(info.h1.includes("Lazy"), "prog h1 " + info.h1);
   report(info.why.includes("home") && info.why.includes("glow"), "why uses degree/quality words: " + info.why.slice(0, 120));
