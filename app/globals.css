@@ -425,6 +425,43 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
   line-height: 1.55;
   color: var(--ink-soft);
 }
+.guide {
+  max-width: 68ch;
+  margin: 26px 0 8px;
+}
+.guide h2 {
+  font-family: var(--font-display), "Fredoka", sans-serif;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.guide p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.guide a { color: var(--deep, #e0668f); font-weight: 800; }
+.picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.picks li {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.picks a { font-weight: 800; }
+.pick-chords { font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.pick-note { display: block; margin-top: 2px; }
 .related { margin: 22px 0 8px; }
 .related ul {
   list-style: none;
@@ -476,6 +513,6 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
 .prog-nums { margin: 6px 0 0; font-weight: 800; color: var(--ink-soft); letter-spacing: .3px; }
 .prog-card { max-width: 560px; }
 @media (max-width: 700px) {
-  .seo-intro, .why p, .faq details p { font-size: 14px; }
+  .seo-intro, .why p, .faq details p, .guide p { font-size: 14px; }
   .related ul { grid-template-columns: 1fr; }
 }

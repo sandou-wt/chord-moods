@@ -5,9 +5,13 @@ import { Footer, Header, MoodTiles, StyleTiles } from "./Chrome";
 import Board from "./Board";
 import ProgressionCard from "./ProgressionCard";
 import { Breadcrumbs, FaqList, JsonLd, RelatedList, SeoIntro } from "./Seo";
-import { STYLES, moodById, relatedItems, styleById } from "@/lib/catalog";
+import { STYLES, itemBySlug, moodById, relatedItems, styleById } from "@/lib/catalog";
 import { MOOD_TIPS, T } from "@/lib/i18n";
 import { pageCopy } from "@/lib/seo-copy";
+import { GUIDES, HOME_COPY } from "@/lib/seo-guides";
+import { MORE_COPY } from "@/lib/seo-more";
+import { Rich } from "./Rich";
+import { pretty } from "@/lib/chords";
 import { explainProgression, jsonLdBreadcrumbs, jsonLdFaq, jsonLdWebPage, jsonLdWebsite, numeralLine } from "@/lib/seo";
 import { homePath, moodPath, ogIdFor, ogImagePath, progressionPath } from "@/lib/site";
 
@@ -23,11 +27,47 @@ function Doodles() {
   );
 }
 
+function pageKeyed(table, page) {
+  return (page.stem && table[page.stem]) || table[page.id] || null;
+}
+
+function GuideSections({ lang, sections }) {
+  return sections.map((s, i) => (
+    <section key={s.h} className="guide" aria-labelledby={`guide-h${i}`}>
+      <h2 id={`guide-h${i}`}>{s.h}</h2>
+      {(s.p || []).map((x, j) => (
+        <p key={j}>
+          <Rich lang={lang} text={x} />
+        </p>
+      ))}
+      {s.picks && (
+        <ul className="picks">
+          {s.picks.map((pk) => {
+            const item = itemBySlug(pk.slug);
+            if (!item) throw new Error(`Unknown pick: ${pk.slug}`);
+            return (
+              <li key={pk.slug}>
+                <a href={progressionPath(lang, item.slug)}>{lang === "zh" ? item.zh : item.en}</a>{" "}
+                <span className="pick-chords">
+                  {item.chords.map((c) => pretty(c)).join("–")} · {numeralLine(item.chords)}
+                </span>
+                <span className="pick-note">{pk.note}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  ));
+}
+
 export function HomeView({ lang }) {
   const t = T[lang];
+  const home = HOME_COPY[lang];
   return (
     <>
       <JsonLd data={jsonLdWebsite(lang)} />
+      <JsonLd data={jsonLdFaq(home.faq)} />
       <JsonLd data={jsonLdBreadcrumbs([{ name: t.home, url: homePath(lang) }])} />
       <Header lang={lang} />
       <main>
@@ -54,6 +94,17 @@ export function HomeView({ lang }) {
 
         <h2 className="sec-title">🎨 {t.browseStyles}</h2>
         <StyleTiles lang={lang} />
+
+        <section className="guide" aria-labelledby="home-guide-h">
+          <h2 id="home-guide-h">{home.h2}</h2>
+          {home.intro.map((x, i) => (
+            <p key={i}>
+              <Rich lang={lang} text={x} />
+            </p>
+          ))}
+        </section>
+
+        <FaqList lang={lang} keyword={lang === "zh" ? "和弦进行" : "chord progressions"} items={home.faq} />
       </main>
       <Footer lang={lang} />
     </>
@@ -66,6 +117,9 @@ export function CatalogView({ lang, page }) {
   const tip = page.kind === "mood" ? MOOD_TIPS[page.id] : null;
   const mascotMood = page.kind === "mood" ? page.id : undefined;
   const copy = pageCopy(page);
+  const guide = pageKeyed(GUIDES, page)?.[lang] || null;
+  const more = pageKeyed(MORE_COPY, page)?.[lang] || null;
+  const faqItems = copy?.faq?.[lang] ? [...copy.faq[lang], ...(guide?.faq || [])] : null;
   const kw = lang === "zh" ? L.h1 : page.en.kw;
   const crumbs = [
     { name: t.home, href: homePath(lang), url: homePath(lang) },
@@ -74,7 +128,7 @@ export function CatalogView({ lang, page }) {
   return (
     <>
       <JsonLd data={jsonLdBreadcrumbs(crumbs)} />
-      {copy?.faq?.[lang] && <JsonLd data={jsonLdFaq(copy.faq[lang])} />}
+      {faqItems && <JsonLd data={jsonLdFaq(faqItems)} />}
       <JsonLd
         data={jsonLdWebPage({
           name: t.moodTitle(page),
@@ -132,7 +186,18 @@ export function CatalogView({ lang, page }) {
 
         <Explore lang={lang} mode={page.kind} page={page} />
 
-        {copy?.faq?.[lang] && <FaqList lang={lang} keyword={kw} items={copy.faq[lang]} />}
+        {guide && <GuideSections lang={lang} sections={guide.sections} />}
+
+        {more && (
+          <section className="guide" aria-labelledby="more-h">
+            <h2 id="more-h">{more.h}</h2>
+            <p>
+              <Rich lang={lang} text={more.p} />
+            </p>
+          </section>
+        )}
+
+        {faqItems && <FaqList lang={lang} keyword={kw} items={faqItems} />}
 
         <h2 className="sec-title">🧭 {t.otherMoods}</h2>
         <MoodTiles lang={lang} current={page.kind === "mood" ? page.id : undefined} />
