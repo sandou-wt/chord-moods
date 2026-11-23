@@ -31,10 +31,10 @@ function pageKeyed(table, page) {
   return (page.stem && table[page.stem]) || table[page.id] || null;
 }
 
-function GuideSections({ lang, sections }) {
+function GuideSections({ lang, sections, idPrefix = "guide" }) {
   return sections.map((s, i) => (
-    <section key={s.h} className="guide" aria-labelledby={`guide-h${i}`}>
-      <h2 id={`guide-h${i}`}>{s.h}</h2>
+    <section key={s.h} className="guide" aria-labelledby={`${idPrefix}-h${i}`}>
+      <h2 id={`${idPrefix}-h${i}`}>{s.h}</h2>
       {(s.p || []).map((x, j) => (
         <p key={j}>
           <Rich lang={lang} text={x} />
@@ -147,7 +147,7 @@ export function CatalogView({ lang, page }) {
               <span className="h1-emoji" aria-hidden="true">
                 {page.emoji}
               </span>{" "}
-              {L.h1}
+              {guide?.h1 || L.h1}
             </h1>
             <p className="hero-sub">{t.moodSub(page)}</p>
             {tip && (
@@ -164,7 +164,12 @@ export function CatalogView({ lang, page }) {
           </div>
         </section>
 
-        {copy?.intro?.[lang] && <SeoIntro>{copy.intro[lang]}</SeoIntro>}
+        {copy?.intro?.[lang] && (
+          <>
+            <SeoIntro>{copy.intro[lang]}</SeoIntro>
+            {guide?.start && <GuideSections lang={lang} sections={guide.start} idPrefix="listen" />}
+          </>
+        )}
 
         <QualityMarks lang={lang} />
 
